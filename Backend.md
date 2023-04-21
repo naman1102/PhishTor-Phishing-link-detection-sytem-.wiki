@@ -1,0 +1,18 @@
+## Dataset Preprocessing
+This is a public phishing site dataset taken from [UCI repository](https://archive.ics.uci.edu/ml/datasets/phishing+websites).
+
+Download the dataset and save it as `dataset.arff`. The `preprocess.py` loads the arff file and converts it to a NumPy array. Then dataset metadata is printed and then the dataset is split into training and testing set with **30%** for testing.  
+Change the working directory to `/backend/dataset` and Run the preprocessor with  
+> `python3 preprocess.py`
+
+Training and testing data *.npy files are created in the working directory.
+
+## Training RandomForestClassifier
+The RandomForestClassifier *(ensemble learner)* is fitted with the training set and then the accuracy and cross-validation scores are printed.  
+The parameters of the learned model, such as the number of estimators, and tree parameters such as thresholds for each estimator are dumped onto a file named `classifier.json`.
+
+Change the working directory to `/backend/classifier` and Run    
+> `python3 training.py`
+
+`classifier.py` is created in the working directory.  
+Serve this `classifier.py` over HTTP and update the URL in the plugin settings.
